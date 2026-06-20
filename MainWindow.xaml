@@ -1,0 +1,62 @@
+﻿<Window x:Class="PLCConnectApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:PLCConnectApp"
+        mc:Ignorable="d"
+        Title="PLC MX Component Communicator" Height="450" Width="600">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <GroupBox Header="1. Connection Management" Grid.Row="0" Padding="10">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="Logical Station Number:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <TextBox x:Name="txtStationNumber" Width="50" Text="1" VerticalContentAlignment="Center" Margin="0,0,20,0"/>
+
+                <Button x:Name="btnConnect" Content="Connect" Width="80" Margin="0,0,10,0" Click="BtnConnect_Click"/>
+                <Button x:Name="btnDisconnect" Content="Disconnect" Width="80" Margin="0,0,20,0" Click="BtnDisconnect_Click" IsEnabled="False"/>
+
+                <TextBlock Text="Status: " VerticalAlignment="Center" FontWeight="Bold"/>
+                <TextBlock x:Name="txtStatus" Text="Disconnected" Foreground="Red" VerticalAlignment="Center" FontWeight="Bold"/>
+            </StackPanel>
+        </GroupBox>
+        <GroupBox Header="2. Memory Control Panel (Read / Write)" Grid.Row="1" Padding="10" Margin="0,10,0,0">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <TextBlock Text="Memory Type:" VerticalAlignment="Center" Width="90" FontWeight="SemiBold"/>
+                    <RadioButton x:Name="rbBit" Content="BIT (M, X, Y...)" IsChecked="True" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                    <RadioButton x:Name="rbWord" Content="WORD (D, R, W...)" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <TextBlock Text="Address:" VerticalAlignment="Center" Width="90" FontWeight="SemiBold"/>
+                    <TextBox x:Name="txtAddress" Width="100" Text="M100" VerticalContentAlignment="Center" Padding="2"/>
+                    <TextBlock Text="(Ví dụ: M100, D200)" VerticalAlignment="Center" Margin="10,0,0,0" Foreground="Gray"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+                    <TextBlock Text="Value:" VerticalAlignment="Center" Width="90" FontWeight="SemiBold"/>
+                    <TextBox x:Name="txtValue" Width="100" VerticalContentAlignment="Center" Padding="2"/>
+                    <TextBlock Text="(BIT: 0/1, WORD: Số nguyên)" VerticalAlignment="Center" Margin="10,0,0,0" Foreground="Gray"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal">
+                    <Button x:Name="btnRead" Content="READ" Width="80" Margin="90,0,15,0" Click="BtnRead_Click"/>
+                    <Button x:Name="btnWrite" Content="WRITE" Width="80" Click="BtnWrite_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </GroupBox>
+        <GroupBox Header="3. Communication Log" Grid.Row="2" Padding="10" Margin="0,10,0,0">
+            <TextBox x:Name="txtLog" IsReadOnly="True" 
+                     VerticalScrollBarVisibility="Auto" 
+                     HorizontalScrollBarVisibility="Auto"
+                     Background="#1E1E1E" Foreground="#D4D4D4" FontFamily="Consolas" 
+                     Padding="5" TextWrapping="NoWrap"/>
+        </GroupBox>
+    </Grid>
+</Window>
